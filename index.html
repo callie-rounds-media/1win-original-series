@@ -77,6 +77,69 @@
   .scrollcue:before{content:"";width:1px;height:40px;background:linear-gradient(180deg,transparent,var(--sky));animation:cue 1.8s ease-in-out infinite}
   @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
+
+  /* streaming-style cover */
+  .meta{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;margin-top:22px;font-size:13px;color:rgba(255,255,255,.78)}
+  .meta span{display:flex;align-items:center;gap:14px}
+  .meta span+span:before{content:"";width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.5)}
+  .meta em{font-style:normal;border:1px solid rgba(255,255,255,.4);border-radius:4px;padding:1px 6px;font-size:11px;letter-spacing:.08em}
+  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:13px 22px 13px 18px;font:inherit;font-size:15px;font-weight:400;cursor:pointer;border:1px solid transparent;text-decoration:none;transition:background .3s,transform .3s}
+  .btn:active{transform:scale(.97)}
+  .btn.play{background:#fff;color:#04060b}
+  .btn.play:hover{background:var(--sky)}
+  .btn.play i{width:0;height:0;border-left:11px solid #04060b;border-top:7px solid transparent;border-bottom:7px solid transparent}
+  .btn.ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.28);padding-left:22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .btn.ghost:hover{background:rgba(255,255,255,.22)}
+
+  /* episode pill + list */
+  #ep{position:fixed;left:32px;bottom:22px;z-index:42;display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 16px 9px 12px;background:rgba(6,10,18,.72);color:#fff;font:inherit;font-size:12.5px;letter-spacing:.02em;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:border-color .3s}
+  #ep:hover{border-color:var(--sky)}
+  #ep i{display:grid;gap:3px;width:13px}
+  #ep i:before,#ep i:after,#ep i b{content:"";display:block;height:1.5px;background:var(--sky);border-radius:2px}
+  #sheet{position:fixed;inset:0;z-index:61;background:rgba(2,4,9,.78);display:none;align-items:flex-end;justify-content:flex-start;padding:0 32px 70px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  #sheet.on{display:flex}
+  #sheet .list{width:min(380px,100%);border:1px solid var(--faint);border-radius:20px;background:#070c16;padding:8px;max-height:76vh;overflow:auto}
+  #sheet .list div{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sky);padding:12px 14px 8px}
+  #sheet button{display:flex;width:100%;gap:14px;align-items:baseline;text-align:left;background:none;border:0;color:#fff;font:inherit;font-size:15px;padding:11px 14px;border-radius:12px;cursor:pointer}
+  #sheet button:hover,#sheet button.cur{background:rgba(20,121,255,.16)}
+  #sheet button small{flex:none;width:74px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+
+  /* trailer */
+  #tr{position:fixed;inset:0;z-index:70;background:#000;display:none;overflow:hidden}
+  #tr.on{display:block}
+  #tr .shot{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+  #tr .shot.on{opacity:1}
+  #tr .shot img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 4.6s linear}
+  #tr .shot.on img{transform:scale(1.16)}
+  #tr .veil{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.1) 46%,rgba(0,0,0,.35) 100%);pointer-events:none}
+  #tr .lb1,#tr .lb2{position:absolute;left:0;right:0;height:7vh;background:#000;z-index:2}
+  #tr .lb1{top:0}#tr .lb2{bottom:0}
+  #tr .cap{position:absolute;left:32px;right:32px;bottom:14vh;z-index:3;text-align:center;font-weight:200;letter-spacing:-.03em;line-height:1.08;font-size:clamp(28px,4.6vw,68px);opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+  #tr .cap.on{opacity:1;transform:none}
+  #tr .segs{position:absolute;left:32px;right:32px;top:calc(7vh + 16px);z-index:4;display:flex;gap:6px}
+  #tr .segs i{flex:1;height:2px;background:rgba(255,255,255,.25);border-radius:2px;overflow:hidden}
+  #tr .segs i b{display:block;height:100%;width:0;background:#fff}
+  #tr .x{position:absolute;right:22px;top:calc(7vh + 30px);z-index:5;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.3);color:#fff;font:inherit;font-size:12.5px;border-radius:999px;padding:8px 14px;cursor:pointer}
+  #tr .end{position:absolute;inset:0;z-index:4;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(70% 60% at 50% 110%,rgba(20,121,255,.45),rgba(0,0,0,0) 70%),#04060b}
+  #tr.done .end{display:flex}
+  #tr.done .segs,#tr.done .cap{display:none}
+  #tr .end h3{font-weight:200;letter-spacing:-.035em;line-height:1;font-size:clamp(44px,8vw,120px)}
+  #tr .end p{margin-top:16px;color:var(--mute);font-size:15px}
+
+  /* greenlight card */
+  .gl{margin-top:44px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;border:1px solid var(--faint);border-radius:22px;padding:20px 24px;background:var(--card);max-width:760px}
+  .gl .lights{display:flex;gap:8px;padding:8px 10px;border-radius:999px;background:#02040a;border:1px solid var(--faint)}
+  .gl .lights i{width:14px;height:14px;border-radius:50%;background:#1b2230;transition:background .5s,box-shadow .5s}
+  .gl .lights i.amber{background:#ffb84d;box-shadow:0 0 14px #ffb84d;animation:bl 1.6s steps(1) infinite}
+  .gl.go .lights i.amber{background:#1b2230;box-shadow:none;animation:none}
+  .gl.go .lights i.green{background:#3ddc84;box-shadow:0 0 18px #3ddc84}
+  .gl .t{flex:1;min-width:200px}
+  .gl .t b{display:block;font-weight:300;font-size:19px;letter-spacing:-.02em}
+  .gl .t span{font-size:14px;color:var(--mute)}
+  .gl .btn{padding:11px 20px}
+  .credits{margin-top:8px;font-size:12.5px;color:rgba(6,18,31,.6)}
+
   /* 02 where it came from */
   #spark{background:radial-gradient(80% 60% at 50% 112%,rgba(20,121,255,.42),rgba(0,0,0,0) 70%),var(--ink);text-align:center}
   #spark h2{margin:0 auto}
@@ -219,7 +282,21 @@
     #close h2{font-size:31px}
     .sign{margin-top:22px}
     details.allsrc{margin-top:20px}
-    .note{left:16px;right:16px;bottom:16px;font-size:10px}
+    .note{font-size:10px}
+
+    .meta{font-size:11.5px;margin-top:16px;gap:6px 10px}.meta span{gap:10px}
+    .btns{margin-top:18px}.btn{font-size:14px;padding:11px 18px 11px 15px}
+    #cover .inner{padding-bottom:104px}
+    .scrollcue{display:none}
+    #ep{left:16px;bottom:14px;font-size:11.5px;padding:8px 13px 8px 11px}
+    #sheet{padding:0 16px 60px}
+    #tr .cap{left:20px;right:20px;bottom:16vh;font-size:30px}
+    #tr .segs{left:16px;right:16px}
+    #tr .x{right:14px}
+    .gl{margin-top:26px;padding:14px 16px;gap:12px 14px}
+    .gl .t b{font-size:16px}.gl .t span{font-size:12.5px}
+    .note{position:static;padding:22px 16px 0;justify-content:flex-start}
+    #close{padding-bottom:74px}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r{opacity:1;transform:none;filter:none}}
 </style>
@@ -237,7 +314,9 @@
   <div class="inner">
     <div class="tag fx"><i></i>An idea for 1win</div>
     <h1><span class="split">An original</span><br><span class="grad split">series.</span></h1>
+    <div class="meta fx"><span><em>IDEA</em></span><span>Pilot of 3 episodes</span><span>Adventure</span><span>Creator-led</span></div>
     <p class="lead fx">This is an early idea that I wanted to share with your team, to see whether it is something 1win would be interested in exploring.</p>
+    <div class="btns fx"><button class="btn play" onclick="trailer.open()"><i></i>Play the trailer</button><button class="btn ghost" onclick="go('spark')">Read the idea</button></div>
   </div>
   <div class="scrollcue">Scroll</div>
 </section>
@@ -245,7 +324,7 @@
 <!-- 02 where it came from (black) -->
 <section class="slide" id="spark">
   <div class="inner">
-    <div class="eyebrow r">Where the idea came from</div>
+    <div class="eyebrow r">Previously, on 1win × Callie Rounds</div>
     <h2 class="r d1">What if the moments we film together <span class="grad">became a show?</span></h2>
     <div class="big r d2"><span data-count="80">80</span>M<sup>+</sup></div>
     <div class="bigl r d2">views on the 1win content we have made together since July</div>
@@ -257,9 +336,9 @@
 <section class="slide photo" id="idea">
   <div class="bg"><img src="assets/rafts.jpg" alt="Concept image of two teams of creators racing homemade rafts across a lagoon"></div>
   <div class="shade"></div>
-  <div class="vf"><b></b><span><i></i>Concept still</span></div>
+  <div class="vf"><b></b><span><i></i>Concept still · The raft race</span></div>
   <div class="inner">
-    <div class="eyebrow r">The idea</div>
+    <div class="eyebrow r">Episode 1 · The idea</div>
     <h2 class="r d1">A creator-led series, <span class="grad">brought to life by 1win.</span></h2>
     <p class="lead r d2">A group of creators travels somewhere remarkable and takes on challenges together, and it is filmed properly and released as full-length episodes, with short clips cut from them for social media. It would be entertainment first, and it would sit beside 1win Extreme as something new.</p>
     <div class="tri r d3"><span>Full-length episodes</span><span>A cast of creators</span><span>Made for YouTube</span></div>
@@ -269,7 +348,7 @@
 <!-- 04 others (black) -->
 <section class="slide" id="others">
   <div class="inner">
-    <div class="eyebrow r">Why it caught my attention</div>
+    <div class="eyebrow r">Episode 2 · Why it caught my attention</div>
     <h2 class="r d1">Brands are starting to make <span class="grad">shows of their own.</span></h2>
     <div class="grid3">
       <div class="chip r d1"><div class="who">OnlyFans · OFTV</div><b>Netflix</b><span>OnlyFans started OFTV as a free home for creator shows, and one of them, House of Sims, was later licensed by Netflix in the UK.</span></div>
@@ -285,9 +364,9 @@
 <section class="slide photo" id="gains">
   <div class="bg"><img src="assets/confessional.jpg" alt="Concept image of a creator giving an interview to camera at a beach camp at dusk"></div>
   <div class="shade"></div>
-  <div class="vf"><b></b><span><i></i>Concept still</span></div>
+  <div class="vf"><b></b><span><i></i>Concept still · Confessional, day three</span></div>
   <div class="inner">
-    <div class="eyebrow r">What it could do for 1win</div>
+    <div class="eyebrow r">Episode 3 · What it could do for 1win</div>
     <h2 class="r d1">Something that lasts <span class="grad">longer than a campaign.</span></h2>
     <div class="gets">
       <div class="get r d1"><div class="i">01</div><div><b>People choose to watch it</b><span>An episode is something viewers pick and stay with, which is a different kind of attention from a post they scroll past.</span></div></div>
@@ -302,7 +381,7 @@
 <section class="slide" id="name">
   <div class="inner two">
     <div>
-      <div class="eyebrow r">One thought on how it could be set up</div>
+      <div class="eyebrow r">Episode 4 · One thought on how it could be set up</div>
       <h2 class="r d1">The series could have <span class="grad">a name of its own.</span></h2>
       <p class="lead r d2">OFTV sits beside OnlyFans and Kick sits beside Stake, and in both cases the separate name seems to have helped the content travel further. A series presented by 1win under its own title might do the same. You know your markets and what is right for the brand far better than I do, so I would follow your lead on this.</p>
     </div>
@@ -318,9 +397,9 @@
 <section class="slide photo" id="us">
   <div class="bg"><img src="assets/crew.jpg" alt="Concept image of a small film crew filming two creators being clipped into harnesses above a canyon"></div>
   <div class="shade"></div>
-  <div class="vf"><b></b><span><i></i>Concept still</span></div>
+  <div class="vf"><b></b><span><i></i>Concept still · Behind the scenes</span></div>
   <div class="inner">
-    <div class="eyebrow r">What we would bring</div>
+    <div class="eyebrow r">Episode 5 · What we would bring</div>
     <h2 class="r d1">We would run it <span class="grad">from start to finish.</span></h2>
     <div class="pts">
       <div class="r d1"><b>The creators.</b> I would bring the cast from my own network, and creators say yes to us because they trust us to look after them on location.</div>
@@ -333,7 +412,7 @@
 <!-- 08 pilot (black) -->
 <section class="slide" id="pilot">
   <div class="inner">
-    <div class="eyebrow r">If it is of interest</div>
+    <div class="eyebrow r">Episode 6 · If it is of interest</div>
     <h2 class="r d1" style="max-width:none">We could start with <span class="grad">one small pilot.</span></h2>
     <div class="track r d2">
       <div class="fill"></div>
@@ -341,7 +420,8 @@
       <div class="stop"><i></i><b>4 to 5 creators</b><span>A small cast from our network.</span></div>
       <div class="stop"><i></i><b>3 episodes</b><span>With short clips for social media cut from each one.</span></div>
     </div>
-    <p class="lead r d3" style="max-width:680px;margin-top:44px">We would agree together on what a good result looks like before anything is filmed, and only talk about a full season once the pilot has earned it.</p>
+    <p class="lead r d3" style="max-width:680px;margin-top:40px">We would agree together on what a good result looks like before anything is filmed, and only talk about a full season once the pilot has earned it.</p>
+    <div class="gl r d4" id="gl"><div class="lights"><i></i><i class="amber"></i><i class="green"></i></div><div class="t"><b>Season one, the pilot</b><span id="glt">It is waiting for your greenlight, whenever the time is right.</span></div><button class="btn play" id="glb" onclick="greenlight()" style="padding-left:20px">Greenlight</button></div>
   </div>
 </section>
 
@@ -350,10 +430,11 @@
   <div class="bg"><img src="assets/ridge.jpg" alt="Concept image of a group of creators celebrating on a ridge above the clouds at sunrise"></div>
   <div class="shade"></div>
   <div class="inner">
-    <div class="eyebrow r">Over to you</div>
+    <div class="eyebrow r">End credits · Over to you</div>
     <h2 class="r d1">Is this something 1win would like to explore?</h2>
     <p class="lead r d2">If it is, I would love to hear what matters most to your team, and I will come back with a few format ideas and a costed pilot. If it is not the right fit, that is completely fine, and thank you for taking the time to look.</p>
     <p class="sign r d3">Callie · <a href="https://www.instagram.com/callie.rounds/" target="_blank" rel="noopener">@callie.rounds</a></p>
+    <p class="credits r d3">An idea by Callie Rounds, made for 1win.</p>
     <details class="allsrc r d4">
       <summary>Sources</summary>
       <ol>
@@ -365,8 +446,24 @@
       </ol>
     </details>
   </div>
-  <div class="note"><span>1win × Callie Rounds</span><span>Images are concept stills made for this idea.</span></div>
+  <div class="note"><span></span><span>Images are concept stills made for this idea.</span></div>
 </section>
+
+<button id="ep" onclick="sheet.open()" aria-label="Open the episode list"><i><b></b></i><span id="epl">Trailer</span></button>
+<div id="sheet" onclick="if(event.target===this)sheet.close()"><div class="list" id="eplist"><div>Episodes</div></div></div>
+
+<div id="tr" role="dialog" aria-label="Trailer">
+  <div class="shot"><img src="assets/arrival.jpg" alt=""></div>
+  <div class="shot"><img src="assets/rafts.jpg" alt=""></div>
+  <div class="shot"><img src="assets/confessional.jpg" alt=""></div>
+  <div class="shot"><img src="assets/crew.jpg" alt=""></div>
+  <div class="shot"><img src="assets/ridge.jpg" alt=""></div>
+  <div class="veil"></div><div class="lb1"></div><div class="lb2"></div>
+  <div class="segs"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  <div class="cap" id="trcap"></div>
+  <button class="x" onclick="trailer.close()">Close</button>
+  <div class="end"><h3>An original<br><span class="grad">series.</span></h3><p>An idea for 1win. The stills are concept images.</p><div class="btns" style="justify-content:center"><button class="btn play" style="padding-left:22px" onclick="trailer.close();go('spark')">Read the idea</button><button class="btn ghost" onclick="trailer.open()">Watch again</button></div></div>
+</div>
 
 <script>
   /* reveal on scroll + count up */
@@ -378,6 +475,36 @@
     (function step(t){const p=Math.max(0,Math.min(1,(t-t0)/dur)),e=1-Math.pow(1-p,4);el.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(step)})(t0);
     setTimeout(()=>{el.textContent=to},dur+300);
   }
+
+
+  /* jump to a slide */
+  function go(id){const el=document.getElementById(id);if(!el)return;const y=el.getBoundingClientRect().top+scrollY;window.scrollTo({top:y,behavior:'smooth'})}
+
+  /* episode pill and list */
+  const EPS=[['cover','Trailer','An original series'],['spark','Previously','Where the idea came from'],['idea','Episode 1','The idea'],['others','Episode 2','Why it caught my attention'],['gains','Episode 3','What it could do for 1win'],['name','Episode 4','A name of its own'],['us','Episode 5','What we would bring'],['pilot','Episode 6','A small pilot'],['close','Credits','Over to you']];
+  const sheet={el:document.getElementById('sheet'),open(){this.el.classList.add('on')},close(){this.el.classList.remove('on')}};
+  const epl=document.getElementById('epl'),eplist=document.getElementById('eplist');
+  EPS.forEach(([id,k,t])=>{const b=document.createElement('button');b.dataset.id=id;b.innerHTML='<small>'+k+'</small><span>'+t+'</span>';b.onclick=()=>{sheet.close();go(id)};eplist.appendChild(b)});
+  function curEp(){let cur=EPS[0];for(const e of EPS){const r=document.getElementById(e[0]).getBoundingClientRect();if(r.top<=innerHeight*.5)cur=e}
+    epl.textContent=cur[1]+' · '+cur[2];eplist.querySelectorAll('button').forEach(b=>b.classList.toggle('cur',b.dataset.id===cur[0]))}
+  addEventListener('scroll',curEp,{passive:true});curEp();
+
+  /* trailer: the five stills with one line each, about twenty seconds */
+  const trailer=(function(){
+    const el=document.getElementById('tr'),shots=[...el.querySelectorAll('.shot')],segs=[...el.querySelectorAll('.segs b')],cap=document.getElementById('trcap');
+    const LINES=['A group of creators arrives somewhere remarkable.','They take on challenges together.','We get to know them along the way.','One crew films all of it, from the first day to the last.','And it is brought to life by 1win.'];
+    const DUR=3800;let i=0,t0=0,raf=0,on=false;
+    function show(n){i=n;t0=performance.now();shots.forEach((s,k)=>s.classList.toggle('on',k===n));segs.forEach((b,k)=>{b.style.width=k<n?'100%':'0'});cap.classList.remove('on');setTimeout(()=>{if(!on)return;cap.textContent=LINES[n];cap.classList.add('on')},350)}
+    function tick(t){if(!on)return;const p=(t-t0)/DUR;if(segs[i])segs[i].style.width=Math.min(100,p*100)+'%';if(p>=1){if(i<shots.length-1)show(i+1);else{el.classList.add('done');on=false;return}}raf=requestAnimationFrame(tick)}
+    function next(){if(!on)return;if(i<shots.length-1)show(i+1);else{el.classList.add('done');on=false}}
+    el.addEventListener('click',e=>{if(e.target.closest('button'))return;next()});
+    return{open(){el.classList.remove('done');el.classList.add('on');document.documentElement.style.overflow='hidden';on=true;show(0);cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)},
+           close(){on=false;cancelAnimationFrame(raf);el.classList.remove('on','done');shots.forEach(s=>s.classList.remove('on'));document.documentElement.style.overflow=''}};
+  })();
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){trailer.close();sheet.close()}});
+
+  /* greenlight */
+  function greenlight(){document.getElementById('gl').classList.add('go');document.getElementById('glt').textContent='Thank you, that is wonderful to hear. Send me a message and we will start from what matters most to your team.';const b=document.getElementById('glb');b.textContent='Greenlit';b.disabled=true;b.style.opacity=.6}
 
   /* progress line, running timecode and gentle parallax */
   const bar=document.getElementById('progress'),tc=document.getElementById('tc');
@@ -408,7 +535,7 @@
   gsap.registerPlugin(ScrollTrigger);
   /* cover: letters arrive from deep space, then the picture flies past as you scroll */
   gsap.from('#cover h1 .ch',{z:-700,opacity:0,rotateX:35,stagger:{each:.03,from:'start'},duration:1.3,ease:'power3.out',delay:.2});
-  gsap.from('#cover .fx',{opacity:0,y:30,duration:1,delay:.1,stagger:.9});
+  gsap.from('#cover .fx',{opacity:0,y:30,duration:1,delay:.3,stagger:.25});
   gsap.timeline({scrollTrigger:{trigger:'#cover',start:'top top',end:matchMedia('(max-width:820px)').matches?'+=70%':'+=100%',scrub:1,pin:true,anticipatePin:1}})
     .to('#cover .bg img',{scale:1.5,yPercent:-4,ease:'none'},0)
     .to('#cover .fx',{opacity:0,y:-40,duration:.25},0)
