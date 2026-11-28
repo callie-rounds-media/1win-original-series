@@ -3,547 +3,496 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>1win × Callie Rounds · An original series</title>
+<title>1win TV · A concept from Callie Rounds</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#04060b; --navy:#071226; --blue:#1479FF; --sky:#8CBEFF; --white:#fff;
-    --mute:rgba(255,255,255,.6); --faint:rgba(255,255,255,.14); --card:rgba(8,14,26,.86);
+    --ink:#000; --navy:#04070f; --deep:#0a1830; --blue:#2F7BFF; --gold:#EBCB93; --amber:#C8963E; --white:#fff;
+    --mute:rgba(255,255,255,.58); --faint:rgba(255,255,255,.14);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;background:var(--ink)}
+  html{background:var(--ink)}
   body{background:var(--ink);color:var(--white);font-family:"Inter Tight",Helvetica,Arial,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5}
   img{display:block;max-width:100%}
-  a{color:inherit}
-  ::selection{background:var(--blue);color:#fff}
 
   body:after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.055;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     animation:grain 1.2s steps(4) infinite}
   @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
 
-  /* top bar with a running timecode, the thread through the deck */
   .bar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:22px 32px;font-size:13px;letter-spacing:.02em;mix-blend-mode:difference}
   .bar b{font-weight:500}
-  .tc{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums;letter-spacing:.08em}
-  .tc i{width:8px;height:8px;border-radius:50%;background:#fff;animation:bl 1.4s steps(1) infinite}
-  @keyframes bl{50%{opacity:.15}}
-  .progress{position:fixed;left:0;top:0;height:2px;background:var(--blue);z-index:41;width:0;box-shadow:0 0 14px var(--blue)}
+  .progress{position:fixed;left:0;top:0;height:1px;background:var(--gold);z-index:41;width:0;box-shadow:0 0 12px var(--amber)}
 
-  .slide{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:104px 32px 88px}
-  .inner{width:100%;max-width:1240px;margin:0 auto;position:relative;z-index:6}
+  .slide{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:120px 32px}
+  .inner{width:100%;max-width:1280px;margin:0 auto;position:relative;z-index:6}
   .bg{position:absolute;inset:0;z-index:0}
   .bg img{width:100%;height:100%;object-fit:cover}
   .shade{position:absolute;inset:0;z-index:1}
 
-  h1,h2{font-weight:200;letter-spacing:-.035em;line-height:1}
-  h1{font-size:clamp(56px,10.5vw,164px);line-height:.96}
-  h2{font-size:clamp(36px,5.2vw,84px);max-width:900px}
-  .grad{background:linear-gradient(180deg,#fff 0%,#fff 30%,var(--sky) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--sky);margin-bottom:26px;font-weight:400}
-  .lead{font-size:clamp(16px,1.45vw,20px);color:rgba(255,255,255,.8);max-width:560px;margin-top:28px}
-  .src{margin-top:34px;font-size:11.5px;color:rgba(255,255,255,.42);line-height:1.7}
-  .src a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2)}
-  .src a:hover{color:var(--sky)}
+  h1,h2{font-weight:200;letter-spacing:-.035em;line-height:.98}
+  h1{font-size:clamp(64px,13vw,200px)}
+  h2{font-size:clamp(40px,6.6vw,104px)}
+  .grad{background:linear-gradient(180deg,#fff 0%,#fff 30%,var(--gold) 78%,var(--amber) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:28px;font-weight:400}
+  .lead{font-size:clamp(16px,1.5vw,20px);color:rgba(255,255,255,.78);max-width:460px;margin-top:26px}
 
   .r{opacity:0;transform:translateY(28px);filter:blur(6px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s}
   .in .r{opacity:1;transform:none;filter:none}
-  .d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}.d5{transition-delay:.6s}
+  .d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}
 
-  /* viewfinder frame on the photo slides */
-  .vf{position:absolute;inset:78px 32px 34px;z-index:3;pointer-events:none;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7)}
-  .vf:before,.vf:after,.vf b:before,.vf b:after{content:"";position:absolute;width:22px;height:22px;border:1px solid rgba(255,255,255,.55)}
-  .vf:before{left:0;top:0;border-right:0;border-bottom:0}
-  .vf:after{right:0;top:0;border-left:0;border-bottom:0}
-  .vf b:before{left:0;bottom:0;border-right:0;border-top:0}
-  .vf b:after{right:0;bottom:0;border-left:0;border-top:0}
-  .vf span{position:absolute;right:16px;bottom:12px;display:flex;align-items:center;gap:8px}
-  .vf span i{width:7px;height:7px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 10px #ff4d4d;animation:bl 1.4s steps(1) infinite}
-
-  /* 01 cover */
-  #cover{padding:0;perspective:1200px}
-  #cover .frame{position:absolute;inset:0;overflow:hidden}
-  #cover .bg img{object-position:70% 50%;transform:scale(1.12);will-change:transform}
-  #cover .shade{background:linear-gradient(90deg,rgba(2,4,9,.9) 0%,rgba(2,4,9,.5) 42%,rgba(2,4,9,0) 68%),linear-gradient(0deg,rgba(2,4,9,.8),rgba(2,4,9,0) 40%)}
-  #cover .inner{padding:0 32px;transform-style:preserve-3d}
-  .tag{display:inline-flex;align-items:center;gap:10px;font-size:13px;border:1px solid var(--faint);border-radius:999px;padding:8px 16px;margin-bottom:34px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(255,255,255,.05)}
-  .tag i{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue)}
+  /* opening */
+  #wind{position:fixed;inset:0;z-index:0;pointer-events:none}
   .wx{display:inline-block;white-space:nowrap}
-  .ch{display:inline-block;transform-style:preserve-3d;will-change:transform,opacity}
-  #cover .lead{max-width:470px}
-  .scrollcue{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:7;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:10px}
-  .scrollcue:before{content:"";width:1px;height:40px;background:linear-gradient(180deg,transparent,var(--sky));animation:cue 1.8s ease-in-out infinite}
+  .ch,.wd{display:inline-block;transform-style:preserve-3d;will-change:transform,opacity}
+  .wd{margin-right:.24em}
+  #hero,#tagline{perspective:1200px}
+  #hero .inner,#tagline .inner{transform-style:preserve-3d}
+  #hero{padding:0}
+  #hero .frame{position:absolute;inset:0;overflow:hidden}
+  #hero .bg img{transform:scale(1.15);will-change:transform;object-position:50% 50%}
+  #hero .shade{background:linear-gradient(0deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.25) 50%,rgba(0,0,0,.35) 100%)}
+  #hero .inner{padding:0 32px;align-self:flex-end;margin-bottom:110px}
+  .tag{display:inline-flex;align-items:center;gap:10px;font-size:13px;border:1px solid var(--faint);border-radius:999px;padding:8px 16px;margin-bottom:28px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(0,0,0,.25)}
+  .tag i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--amber)}
+  .scrollcue{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:7;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:10px}
+  .scrollcue:before{content:"";width:1px;height:44px;background:linear-gradient(180deg,transparent,var(--gold));animation:cue 1.8s ease-in-out infinite}
   @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  #tagline{background:radial-gradient(60% 50% at 50% 100%,rgba(47,123,255,.22),rgba(0,0,0,0) 70%),var(--ink)}
 
+  /* the world: pinned scene sequence */
+  #world{padding:0;height:100vh;height:100svh;background:#000}
+  .scene{position:absolute;inset:0;overflow:hidden;will-change:clip-path}
+  .scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+  .scene .sh{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.1) 46%,rgba(0,0,0,.55) 100%)}
+  .scene .word{position:absolute;left:32px;right:32px;bottom:9vh;font-weight:200;letter-spacing:-.04em;line-height:.95;font-size:clamp(52px,10.5vw,170px)}
+  .scene .dark{position:absolute;inset:0;background:#02030a;opacity:.86}
+  .lights{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
+  .lights i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,226,160,1) 0%,rgba(255,180,80,.55) 35%,rgba(255,160,60,0) 70%);opacity:0}
+  .whead{position:absolute;left:32px;right:32px;top:92px;z-index:8}
+  .whead .eyebrow{margin-bottom:12px}
+  .whead p{font-size:clamp(17px,1.9vw,26px);font-weight:300;letter-spacing:-.01em;max-width:560px}
 
-  /* streaming-style cover */
-  .meta{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;margin-top:22px;font-size:13px;color:rgba(255,255,255,.78)}
-  .meta span{display:flex;align-items:center;gap:14px}
-  .meta span+span:before{content:"";width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.5)}
-  .meta em{font-style:normal;border:1px solid rgba(255,255,255,.4);border-radius:4px;padding:1px 6px;font-size:11px;letter-spacing:.08em}
-  .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-  .btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:13px 22px 13px 18px;font:inherit;font-size:15px;font-weight:400;cursor:pointer;border:1px solid transparent;text-decoration:none;transition:background .3s,transform .3s}
-  .btn:active{transform:scale(.97)}
-  .btn.play{background:#fff;color:#04060b}
-  .btn.play:hover{background:var(--sky)}
-  .btn.play i{width:0;height:0;border-left:11px solid #04060b;border-top:7px solid transparent;border-bottom:7px solid transparent}
-  .btn.ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.28);padding-left:22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-  .btn.ghost:hover{background:rgba(255,255,255,.22)}
+  /* engine */
+  #engine{background:radial-gradient(60% 55% at 72% 50%,rgba(47,123,255,.20),rgba(0,0,0,0) 70%),var(--ink)}
+  .eng{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .eng h2{font-size:clamp(40px,5.2vw,84px)}
+  #net{width:100%;max-width:600px;margin:0 auto;display:block;overflow:visible}
+  #net .ph rect{fill:#0a0e18;stroke:rgba(255,255,255,.22);stroke-width:1.2;transition:stroke .5s,fill .5s,filter .5s}
+  #net .ph circle{fill:rgba(255,255,255,.14);transition:fill .5s}
+  #net .ph path{fill:rgba(255,255,255,.12);transition:fill .5s}
+  #net .ph.on rect{stroke:var(--gold);fill:#141a2a;filter:drop-shadow(0 0 10px rgba(235,203,147,.75))}
+  #net .ph.on circle{fill:var(--gold)}
+  #net .ph.on path{fill:#ff5d7a}
+  #net .ln{fill:none;stroke:url(#lg);stroke-width:1.4;opacity:.9}
+  #net .dot{fill:#fff;filter:drop-shadow(0 0 5px var(--gold));opacity:0}
+  #net .scr{fill:none;stroke:var(--gold);stroke-width:1.5;filter:drop-shadow(0 0 0 rgba(235,203,147,0));transition:filter 1.2s}
+  #net.lit .scr{filter:drop-shadow(0 0 22px rgba(235,203,147,.9))}
+  #net .simg{opacity:.25;transition:opacity 1.4s}
+  #net.lit .simg{opacity:1}
+  #where{fill:var(--gold);font-size:17px;letter-spacing:.02em;font-family:inherit;font-weight:300;transition:opacity .35s}
+  #net .cap{fill:rgba(255,255,255,.5);font-size:11px;letter-spacing:.24em;font-family:inherit}
 
-  /* episode pill + list */
-  #ep{position:fixed;left:32px;bottom:22px;z-index:42;display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 16px 9px 12px;background:rgba(6,10,18,.72);color:#fff;font:inherit;font-size:12.5px;letter-spacing:.02em;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:border-color .3s}
-  #ep:hover{border-color:var(--sky)}
-  #ep i{display:grid;gap:3px;width:13px}
-  #ep i:before,#ep i:after,#ep i b{content:"";display:block;height:1.5px;background:var(--sky);border-radius:2px}
-  #sheet{position:fixed;inset:0;z-index:61;background:rgba(2,4,9,.78);display:none;align-items:flex-end;justify-content:flex-start;padding:0 32px 70px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-  #sheet.on{display:flex}
-  #sheet .list{width:min(380px,100%);border:1px solid var(--faint);border-radius:20px;background:#070c16;padding:8px;max-height:76vh;overflow:auto}
-  #sheet .list div{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sky);padding:12px 14px 8px}
-  #sheet button{display:flex;width:100%;gap:14px;align-items:baseline;text-align:left;background:none;border:0;color:#fff;font:inherit;font-size:15px;padding:11px 14px;border-radius:12px;cursor:pointer}
-  #sheet button:hover,#sheet button.cur{background:rgba(20,121,255,.16)}
-  #sheet button small{flex:none;width:74px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+  /* attention */
+  #watch{background:var(--ink)}
+  .bars{margin-top:72px;max-width:980px}
+  .brow{display:grid;grid-template-columns:150px 1fr 110px;gap:24px;align-items:center;padding:22px 0;border-top:1px solid var(--faint)}
+  .brow:last-child{border-bottom:1px solid var(--faint)}
+  .brow .k{font-size:15px;color:var(--mute)}
+  .brow .v{font-size:clamp(26px,3vw,44px);font-weight:200;letter-spacing:-.03em;text-align:right;white-space:nowrap}
+  .brow .t{height:2px;background:var(--faint);position:relative}
+  .brow .t i{position:absolute;left:0;top:-1px;height:4px;width:0;border-radius:4px}
+  .brow.ad .t i{background:rgba(255,255,255,.7)}
+  .brow.ep .t i{background:linear-gradient(90deg,var(--amber),var(--gold));box-shadow:0 0 16px var(--amber);transition:width 3.2s cubic-bezier(.3,0,.1,1) .7s}
+  .brow.ep .v{color:var(--gold)}
+  .in .brow.ad .t i{animation:blip 1.1s ease-out .3s forwards}
+  @keyframes blip{0%{width:0;opacity:1}40%{width:1.4%;opacity:1}100%{width:1.4%;opacity:.35}}
+  .in .brow.ep .t i{width:100%}
 
-  /* trailer */
-  #tr{position:fixed;inset:0;z-index:70;background:#000;display:none;overflow:hidden}
-  #tr.on{display:block}
-  #tr .shot{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
-  #tr .shot.on{opacity:1}
-  #tr .shot img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 4.6s linear}
-  #tr .shot.on img{transform:scale(1.16)}
-  #tr .veil{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.1) 46%,rgba(0,0,0,.35) 100%);pointer-events:none}
-  #tr .lb1,#tr .lb2{position:absolute;left:0;right:0;height:7vh;background:#000;z-index:2}
-  #tr .lb1{top:0}#tr .lb2{bottom:0}
-  #tr .cap{position:absolute;left:32px;right:32px;bottom:14vh;z-index:3;text-align:center;font-weight:200;letter-spacing:-.03em;line-height:1.08;font-size:clamp(28px,4.6vw,68px);opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
-  #tr .cap.on{opacity:1;transform:none}
-  #tr .segs{position:absolute;left:32px;right:32px;top:calc(7vh + 16px);z-index:4;display:flex;gap:6px}
-  #tr .segs i{flex:1;height:2px;background:rgba(255,255,255,.25);border-radius:2px;overflow:hidden}
-  #tr .segs i b{display:block;height:100%;width:0;background:#fff}
-  #tr .x{position:absolute;right:22px;top:calc(7vh + 30px);z-index:5;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.3);color:#fff;font:inherit;font-size:12.5px;border-radius:999px;padding:8px 14px;cursor:pointer}
-  #tr .end{position:absolute;inset:0;z-index:4;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(70% 60% at 50% 110%,rgba(20,121,255,.45),rgba(0,0,0,0) 70%),#04060b}
-  #tr.done .end{display:flex}
-  #tr.done .segs,#tr.done .cap{display:none}
-  #tr .end h3{font-weight:200;letter-spacing:-.035em;line-height:1;font-size:clamp(44px,8vw,120px)}
-  #tr .end p{margin-top:16px;color:var(--mute);font-size:15px}
+  /* doors */
+  #doors{background:linear-gradient(180deg,var(--ink),var(--navy))}
+  .doors{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:64px}
+  .door{text-align:center}
+  .frame3{position:relative;aspect-ratio:2/3;perspective:900px;border-radius:6px}
+  .glow{position:absolute;inset:0;border-radius:6px;background:radial-gradient(90% 70% at 50% 60%,#fff0cf,#d9b06a 45%,#6b4a17 100%);display:flex;align-items:center;justify-content:center;opacity:.0;transition:opacity .9s}
+  .glow svg{width:42%;height:auto;stroke:#3a2606;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .leaf{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(180deg,#141b2c,#070a12);border:1px solid rgba(235,203,147,.38);transition:transform 1.5s cubic-bezier(.3,.7,.2,1);backface-visibility:hidden}
+  .leaf:after{content:"";position:absolute;top:50%;width:3px;height:22px;margin-top:-11px;background:var(--gold);border-radius:2px;box-shadow:0 0 8px var(--amber)}
+  .leaf.l{left:0;transform-origin:left center;border-radius:6px 0 0 6px}.leaf.l:after{right:7px}
+  .leaf.r{right:0;transform-origin:right center;border-radius:0 6px 6px 0}.leaf.r:after{left:7px}
+  .door.open .leaf.l{transform:rotateY(-108deg)}
+  .door.open .leaf.r{transform:rotateY(108deg)}
+  .door.open .glow{opacity:1}
+  .door b{display:block;font-weight:300;font-size:clamp(15px,1.5vw,21px);letter-spacing:-.02em;margin-top:18px;opacity:.35;transition:opacity .8s}
+  .door span{display:block;font-size:12px;color:var(--mute);margin-top:4px;opacity:0;transition:opacity .8s .2s}
+  .door.open b,.door.open span{opacity:1}
 
-  #pilot{padding-bottom:124px}
-  /* greenlight card */
-  .gl{margin-top:44px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;border:1px solid var(--faint);border-radius:22px;padding:20px 24px;background:var(--card);max-width:760px}
-  .gl .lights{display:flex;gap:8px;padding:8px 10px;border-radius:999px;background:#02040a;border:1px solid var(--faint)}
-  .gl .lights i{width:14px;height:14px;border-radius:50%;background:#1b2230;transition:background .5s,box-shadow .5s}
-  .gl .lights i.amber{background:#ffb84d;box-shadow:0 0 14px #ffb84d;animation:bl 1.6s steps(1) infinite}
-  .gl.go .lights i.amber{background:#1b2230;box-shadow:none;animation:none}
-  .gl.go .lights i.green{background:#3ddc84;box-shadow:0 0 18px #3ddc84}
-  .gl .t{flex:1;min-width:200px}
-  .gl .t b{display:block;font-weight:300;font-size:19px;letter-spacing:-.02em}
-  .gl .t span{font-size:14px;color:var(--mute)}
-  .gl .btn{padding:11px 20px}
-  .credits{margin-top:8px;font-size:12.5px;color:rgba(6,18,31,.6)}
-
-  /* 02 where it came from */
-  #spark{background:radial-gradient(80% 60% at 50% 112%,rgba(20,121,255,.42),rgba(0,0,0,0) 70%),var(--ink);text-align:center}
-  #spark h2{margin:0 auto}
-  .big{font-size:min(21vw,36vh);font-weight:200;letter-spacing:-.06em;line-height:.9;margin-top:36px}
-  .big sup{font-size:.3em;vertical-align:top;position:relative;top:.28em;color:var(--sky)}
-  .bigl{font-size:14px;color:var(--mute);margin-top:6px}
-  @media (max-width:820px){.bigl{font-size:12px}}
-  #spark .lead{margin-left:auto;margin-right:auto;max-width:620px}
-
-  /* photo slides with text on the left */
-  .photo .shade{background:linear-gradient(90deg,rgba(2,4,9,.95) 0%,rgba(2,4,9,.78) 38%,rgba(2,4,9,.12) 72%,rgba(2,4,9,0) 100%)}
-  .photo .bg img{object-position:75% 50%}
-  .photo h2{max-width:640px;font-size:clamp(34px,4.5vw,70px)}
-  .tri{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
-  .tri span{border:1px solid var(--faint);border-radius:999px;padding:8px 15px;font-size:13px;background:rgba(255,255,255,.05);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-
-  /* 04 others */
-  #others{background:linear-gradient(180deg,var(--ink),var(--navy) 150%)}
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:54px}
-  .chip{border:1px solid var(--faint);border-radius:20px;padding:26px 24px;background:var(--card);transition:border-color .4s,background .4s}
-  .chip:hover{border-color:rgba(140,190,255,.55);background:rgba(20,121,255,.08)}
-  .chip .who{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sky)}
-  .chip b{display:block;font-weight:200;font-size:clamp(34px,3.6vw,54px);letter-spacing:-.04em;line-height:1;margin:16px 0 12px}
-  .chip span{font-size:14px;color:rgba(255,255,255,.72)}
-  .aside{margin-top:26px;display:flex;gap:14px;align-items:flex-start;max-width:820px;font-size:16px;color:rgba(255,255,255,.84)}
-  .aside i{flex:none;width:8px;height:8px;margin-top:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 12px var(--blue)}
-
-  /* 05 gains */
-  .gets{margin-top:36px;max-width:560px}
-  .get{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:15px 0;border-top:1px solid var(--faint)}
-  .get:first-child{border-top:0}
-  .get .i{font-size:12px;letter-spacing:.15em;color:var(--sky);padding-top:5px}
-  .get b{display:block;font-weight:300;font-size:19px;letter-spacing:-.02em;margin-bottom:3px}
-  .get span{font-size:14px;color:rgba(255,255,255,.7)}
-
-  /* 06 name */
-  #name{background:radial-gradient(60% 50% at 85% 20%,rgba(20,121,255,.26),rgba(0,0,0,0) 70%),var(--ink)}
-  .two{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
-  .board{border:1px solid var(--faint);border-radius:22px;padding:8px 26px;background:linear-gradient(160deg,rgba(20,121,255,.14),rgba(255,255,255,.02))}
-  .board .row{display:grid;grid-template-columns:1fr 28px 1fr;align-items:baseline;gap:10px;padding:20px 0;border-top:1px solid var(--faint)}
+  /* proof */
+  #proof{background:radial-gradient(70% 60% at 50% 110%,rgba(47,123,255,.28),rgba(0,0,0,0) 70%),var(--ink)}
+  .board{margin-top:56px;max-width:860px;border:1px solid var(--faint);border-radius:22px;padding:8px 28px;background:linear-gradient(160deg,rgba(235,203,147,.07),rgba(255,255,255,.02));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .board .row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;border-top:1px solid var(--faint)}
   .board .row:first-child{border-top:0}
-  .board .k{font-size:15px;color:rgba(255,255,255,.75)}
-  .board em{font-style:normal;color:var(--sky);text-align:center}
-  .board .v{font-size:clamp(24px,2.4vw,32px);font-weight:200;letter-spacing:-.03em;text-align:right;white-space:nowrap}
-  .board .open .k{color:#fff}
-  .board .open .v{color:var(--sky);text-shadow:0 0 24px rgba(20,121,255,.8)}
-  .blink{display:inline-block;width:.5em;margin-left:3px;border-bottom:2px solid var(--sky);animation:bl2 1s steps(1) infinite}
-  @keyframes bl2{50%{opacity:0}}
+  .board .k{font-size:clamp(20px,2.6vw,36px);font-weight:200;letter-spacing:-.03em;white-space:nowrap}
+  .board .k em{font-style:normal;color:var(--mute);margin:0 .3em}
+  .board .v{font-size:13px;color:var(--mute);text-align:right}
+  .board .open .k{color:var(--gold);text-shadow:0 0 24px rgba(200,150,62,.6)}
+  .blink{display:inline-block;width:.5em;border-bottom:2px solid var(--gold);animation:bl 1s steps(1) infinite}
+  @keyframes bl{50%{opacity:0}}
+  .src{margin-top:22px;font-size:12px;color:var(--mute)}
+  .src button{background:none;border:0;color:var(--mute);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 0}
+  .src div{display:none;margin-top:6px}
+  .src.on div{display:block}
+  .src a{color:var(--gold);margin-right:14px;white-space:nowrap}
 
-  /* 07 us */
-  .pts{margin-top:34px;max-width:560px}
-  .pts div{padding:15px 0;border-top:1px solid var(--faint);font-size:15px;color:rgba(255,255,255,.78)}
-  .pts div:first-child{border-top:0}
-  .pts b{font-weight:400;color:#fff}
+  /* close */
+  #close .bg img{object-position:50% 50%}
+  #close .shade{background:linear-gradient(0deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.15) 100%)}
+  #close{padding-bottom:52px}
+  #close .bg img{transform:scale(1.3);transform-origin:14% 100%}
+  #close .inner{align-self:flex-end;margin-bottom:0}
+  #close h2{font-size:clamp(38px,5vw,76px);max-width:900px}
+  .sign{margin-top:36px;font-size:15px}
+  .sign a{color:var(--gold);font-weight:500;text-underline-offset:4px}
 
-  /* 08 pilot */
-  #pilot{background:radial-gradient(70% 60% at 50% 112%,rgba(20,121,255,.4),rgba(0,0,0,0) 70%),var(--ink)}
-  .track{position:relative;margin-top:76px;display:grid;grid-template-columns:repeat(3,1fr)}
-  .track:before{content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:var(--faint)}
-  .track .fill{position:absolute;left:0;top:7px;height:1px;width:0;background:linear-gradient(90deg,var(--blue),var(--sky));box-shadow:0 0 14px var(--blue);transition:width 2.4s cubic-bezier(.4,0,.2,1)}
-  .in .track .fill{width:100%}
-  .stop{position:relative;padding-right:24px}
-  .stop i{display:block;width:15px;height:15px;border-radius:50%;border:1px solid var(--sky);background:var(--ink);margin-bottom:24px;position:relative;z-index:1;transition:background .4s,box-shadow .4s}
-  .in .stop i{background:var(--sky);box-shadow:0 0 16px var(--blue)}
-  .in .stop:nth-child(3) i{transition-delay:.8s}.in .stop:nth-child(4) i{transition-delay:1.6s}
-  .stop b{display:block;font-weight:200;font-size:clamp(30px,3.4vw,50px);letter-spacing:-.04em;line-height:1.05;margin-bottom:8px}
-  .stop span{font-size:14px;color:var(--mute);display:block;max-width:300px}
+  /* gold thread */
+  #path{position:absolute;left:0;top:0;width:100%;z-index:4;pointer-events:none}
+  #path path{fill:none;stroke:url(#pg);stroke-width:2;filter:drop-shadow(0 0 6px rgba(235,203,147,.9))}
+  #pilot{position:absolute;z-index:5;width:12px;height:12px;margin:-6px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff,0 0 34px var(--gold),0 0 70px var(--amber);pointer-events:none;opacity:0}
 
-  /* 09 close, light */
-  #close{color:#06121f}
-  #close .bg img{object-position:0% 40%}
-  #close .shade{background:linear-gradient(270deg,rgba(244,248,255,.9) 0%,rgba(244,248,255,.78) 36%,rgba(244,248,255,0) 58%)}
-  #close .inner>*{margin-left:57%}
-  #close h2{color:#06121f;font-size:clamp(32px,4vw,64px);max-width:none}
-  #close .eyebrow{color:#0b57c9}
-  #close .lead{color:rgba(6,18,31,.82);max-width:520px}
-  .sign{margin-top:34px;font-size:15px}
-  .sign a{color:#0b57c9;font-weight:500;text-underline-offset:4px}
-  details.allsrc{margin-top:30px;font-size:12px;color:rgba(6,18,31,.75);max-width:540px}
-  details.allsrc summary{cursor:pointer;display:inline-block;list-style:none;border:1px solid rgba(6,18,31,.3);border-radius:999px;padding:8px 16px;font-size:12px;letter-spacing:.06em;background:rgba(255,255,255,.5)}
-  details.allsrc summary::-webkit-details-marker{display:none}
-  details.allsrc ol{margin:14px 0 0 18px;line-height:1.75;background:rgba(255,255,255,.7);border-radius:14px;padding:12px 14px 12px 30px;margin-left:0}
-  details.allsrc a{text-underline-offset:3px}
-  .note{position:absolute;left:32px;right:32px;bottom:22px;z-index:7;display:flex;justify-content:space-between;gap:16px;font-size:11.5px;color:rgba(6,18,31,.62)}
+  /* static fallback (reduced motion or no GSAP) */
+  .static #world{height:auto;display:block}
+  .static .scene{position:relative;height:100vh;height:100svh;clip-path:none!important}
+  .static .scene .dark{display:none}
+  .static .lights i{opacity:.9}
+  .static .whead{position:absolute}
 
-  @media (max-width:820px){
-    .bar{padding:15px 16px;font-size:12px}
-    .slide{min-height:0;padding:64px 16px 56px}
-    .eyebrow{font-size:10.5px;margin-bottom:16px}
-    .lead{margin-top:18px;font-size:15px}
-    h2{font-size:34px}
-    .vf{display:none}
-
-    #cover{min-height:100svh;align-items:flex-end}
-    #cover .bg img{object-position:74% 50%}
-    #cover .shade{background:linear-gradient(0deg,rgba(2,4,9,.96) 0%,rgba(2,4,9,.62) 48%,rgba(2,4,9,.12) 100%)}
-    #cover .inner{padding:0 16px 96px}
-    h1{font-size:60px}
-    .tag{margin-bottom:20px;font-size:12px}
-
-    .big{margin-top:22px;font-size:112px}
-
-    /* photo slides become picture on top, words below */
-    .photo{display:block;padding:0 0 52px}
-    .photo .bg{position:relative;height:300px;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}
-    .photo .shade{display:none}
-    .photo .inner{padding:0 16px;margin-top:-34px}
-    .photo h2{font-size:31px}
-    .tri{margin-top:20px;gap:6px}
-    .tri span{font-size:11.5px;padding:6px 11px}
-
-    .grid3{gap:7px;margin-top:28px}
-    .chip{padding:13px 10px;border-radius:14px}
-    .chip .who{font-size:7.5px;letter-spacing:.1em}
-    .chip b{font-size:21px;margin:10px 0 8px}
-    .chip span{font-size:10.5px;line-height:1.4;display:block}
-    .aside{font-size:13.5px;margin-top:18px}
-    .src{margin-top:18px;font-size:10px}
-
-    .gets,.pts{margin-top:20px}
-    .get{padding:11px 0;grid-template-columns:30px 1fr;gap:8px}
-    .get b{font-size:16px}
-    .get span,.pts div{font-size:13px}
-    .pts div{padding:11px 0}
-
-    .two{grid-template-columns:1fr;gap:26px}
-    .board{padding:2px 16px}
-    .board .row{padding:13px 0}
-    .board .v{font-size:21px}
-
-    .track{margin-top:34px}
-    .stop{padding-right:10px}
-    .stop i{margin-bottom:14px}
-    .stop b{font-size:21px}
-    .stop span{font-size:11px;line-height:1.4}
-
-    #close{background:#f4f8ff;padding-bottom:64px}
-    #close .bg img{object-position:30% 50%}
-    #close .inner>*{margin-left:0}
-    #close h2{font-size:31px}
-    .sign{margin-top:22px}
-    details.allsrc{margin-top:20px}
-    .note{font-size:10px}
-
-    .meta{font-size:11.5px;margin-top:16px;gap:6px 10px}.meta span{gap:10px}
-    .btns{margin-top:18px}.btn{font-size:14px;padding:11px 18px 11px 15px}
-    #cover .inner{padding-bottom:104px}
-    .scrollcue{display:none}
-    #ep{left:16px;bottom:14px;font-size:11.5px;padding:8px 13px 8px 11px}
-    #sheet{padding:0 16px 60px}
-    #tr .cap{left:20px;right:20px;bottom:16vh;font-size:30px}
-    #tr .segs{left:16px;right:16px}
-    #tr .x{right:14px}
-    #pilot{padding-bottom:78px}
-    .gl{margin-top:26px;padding:14px 16px;gap:12px 14px}
-    .gl .t b{font-size:16px}.gl .t span{font-size:12.5px}
-    .note{position:static;padding:22px 16px 0;justify-content:flex-start}
-    #close{padding-bottom:74px}
+  @media (max-width:900px){
+    .eng{grid-template-columns:1fr;gap:28px}
+    .doors{grid-template-columns:repeat(3,1fr);gap:22px 12px}
+  }
+  @media (max-width:640px){
+    .bar{padding:16px}
+    .slide{padding:96px 16px 96px}
+    #hero .inner{padding:0 16px;margin-bottom:120px}
+    #hero .shade{background:linear-gradient(0deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.55) 30%,rgba(0,0,0,.1) 60%,rgba(0,0,0,.35) 100%)}
+    #close{padding-bottom:34px}
+    #close .bg img{transform:none}
+    #close .inner{margin-bottom:0}
+    #close h2{font-size:34px}
+    .sign{margin-top:18px}
+    .scene .word{left:16px;right:16px;bottom:12vh}
+    .whead{left:16px;right:16px;top:70px}
+    .brow{grid-template-columns:86px 1fr 84px;gap:12px}
+    .brow .k{font-size:13px}
+    .bars{margin-top:48px}
+    .doors{margin-top:44px}
+    .door span{font-size:11px}
+    .board{padding:4px 18px}
+    .board .row{flex-direction:column;gap:2px;padding:16px 0}
+    .board .v{text-align:left}
+    #net{max-width:420px}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r{opacity:1;transform:none;filter:none}}
 </style>
 </head>
 <body>
-<div class="progress" id="progress"></div>
-<div class="bar"><span><b>1win</b> × Callie Rounds</span><span class="tc"><i></i><span id="tc">00:00:00</span></span></div>
+<svg id="path" preserveAspectRatio="none"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8963E"/><stop offset="0.7" stop-color="#EBCB93"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><path id="pp"/></svg>
+<div id="pilot"></div>
 
-<!-- 01 cover (photo) -->
-<section class="slide" id="cover">
+<canvas id="wind"></canvas>
+<div class="progress" id="progress"></div>
+<div class="bar"><span><b>1win</b> × Callie Rounds</span><span>1win TV</span></div>
+
+<!-- 01 cover -->
+<section class="slide" id="hero">
   <div class="frame">
-    <div class="bg"><img src="assets/arrival.jpg" alt="Concept image of a group of creators arriving on a remote airstrip while a camera operator films them"></div>
+    <div class="bg"><img src="assets/lux-heli.jpg" alt="Concept still: a helicopter lands on a private island and the cast steps out"></div>
     <div class="shade"></div>
   </div>
   <div class="inner">
-    <div class="tag fx"><i></i>An idea for 1win</div>
-    <h1><span class="split">An original</span><br><span class="grad split">series.</span></h1>
-    <div class="meta fx"><span><em>IDEA</em></span><span>Pilot of 3 episodes</span><span>Adventure</span><span>Creator-led</span></div>
-    <p class="lead fx">This is an early idea that I wanted to share with your team, to see whether it is something 1win would be interested in exploring.</p>
-    <div class="btns fx"><button class="btn play" onclick="trailer.open()"><i></i>Play the trailer</button><button class="btn ghost" onclick="go('spark')">Read the idea</button></div>
+    <div class="tag"><i></i>A concept for 1win</div>
+    <h1><span class="split">1win</span> <span class="grad split">TV</span></h1>
   </div>
   <div class="scrollcue">Scroll</div>
 </section>
 
-<!-- 02 where it came from (black) -->
-<section class="slide" id="spark">
+<!-- 02 tagline -->
+<section class="slide" id="tagline">
   <div class="inner">
-    <div class="eyebrow r">Previously, on 1win × Callie Rounds</div>
-    <h2 class="r d1">What if the moments we film together <span class="grad">became a show?</span></h2>
-    <div class="big r d2"><span data-count="80">80</span>M<sup>+</sup></div>
-    <div class="bigl r d2">views on the 1win content we have made together since July</div>
-    <p class="lead r d3">Every one of those videos is under a minute long. I keep wondering what would happen if the same kind of moments were given the room of a full episode, with a group of creators that people get to know and come back for.</p>
+    <h2><span class="wsplit">What if 1win had</span><br><span class="grad wsplit">a show of its own?</span></h2>
   </div>
 </section>
 
-<!-- 03 the idea (photo) -->
-<section class="slide photo" id="idea">
-  <div class="bg"><img src="assets/rafts.jpg" alt="Concept image of two teams of creators racing homemade rafts across a lagoon"></div>
-  <div class="shade"></div>
-  <div class="vf"><b></b><span><i></i>Concept still · The raft race</span></div>
-  <div class="inner">
-    <div class="eyebrow r">Episode 1 · The idea</div>
-    <h2 class="r d1">A creator-led series, <span class="grad">brought to life by 1win.</span></h2>
-    <p class="lead r d2">A group of creators travels somewhere remarkable and takes on challenges together, and it is filmed properly and released as full-length episodes, with short clips cut from them for social media. It would be entertainment first, and it would sit beside 1win Extreme as something new.</p>
-    <div class="tri r d3"><span>Full-length episodes</span><span>A cast of creators</span><span>Made for YouTube</span></div>
+<!-- 03 the idea -->
+<section class="slide" id="world">
+  <div class="whead">
+    <div class="eyebrow">The idea</div>
+    <p>A luxury reality series, starring creators.</p>
   </div>
+  <div class="scene"><img src="assets/lux-island.jpg" alt="Concept still: a private island with a villa and a yacht offshore"><div class="sh"></div><div class="word">Private<br><span class="grad">islands.</span></div></div>
+  <div class="scene"><img src="assets/lux-yacht.jpg" alt="Concept still: the cast on a superyacht at golden hour"><div class="sh"></div><div class="word"><span class="grad">Superyachts.</span></div></div>
+  <div class="scene" id="party"><img src="assets/lux-party.jpg" alt="Concept still: a secret night party at a cliffside villa"><div class="dark"></div><div class="lights"></div><div class="sh"></div><div class="word">Secret<br><span class="grad">parties.</span></div></div>
+  <div class="scene"><img src="assets/lux-game.jpg" alt="Concept still: two cast members race jet skis toward a gold finish gate"><div class="sh"></div><div class="word"><span class="grad">Games.</span></div></div>
+  <div class="scene"><img src="assets/lux-jump.jpg" alt="Concept still: a cast member leaps from a helicopter into turquoise water"><div class="sh"></div><div class="word">Extreme<br><span class="grad">moments.</span></div></div>
 </section>
 
-<!-- 04 others (black) -->
-<section class="slide" id="others">
-  <div class="inner">
-    <div class="eyebrow r">Episode 2 · Why it caught my attention</div>
-    <h2 class="r d1">Brands are starting to make <span class="grad">shows of their own.</span></h2>
-    <div class="grid3">
-      <div class="chip r d1"><div class="who">OnlyFans · OFTV</div><b>Netflix</b><span>OnlyFans started OFTV as a free home for creator shows, and one of them, House of Sims, was later licensed by Netflix in the UK.</span></div>
-      <div class="chip r d2"><div class="who">Stake · Kick</div><b>1.1bn hours</b><span>Kick, which is backed by Stake's founders, passed 1.1 billion hours watched in a single quarter of 2025.</span></div>
-      <div class="chip r d3"><div class="who">Red Bull Media House</div><b>1,000+</b><span>Red Bull's films and series now reach viewers through more than 1,000 distribution partners around the world.</span></div>
-    </div>
-    <div class="aside r d4"><i></i><span>From what I could find, nobody in your category has made an adventure series with creators yet, and 1win already has the faces and the audience for one.</span></div>
-    <p class="src r d5">Sources: <a href="https://whats-on-netflix.com/news/netflix-licenses-its-first-show-from-onlyfans-in-the-uk" target="_blank" rel="noopener">What's on Netflix</a> · <a href="https://streamscharts.com/news/q2-2025-global-livestreaming-landscape" target="_blank" rel="noopener">Streams Charts</a> · <a href="https://www.redbullmediahouse.com/en/partnerships/media-partnerships/" target="_blank" rel="noopener">Red Bull Media House</a></p>
-  </div>
-</section>
-
-<!-- 05 what it could do (photo) -->
-<section class="slide photo" id="gains">
-  <div class="bg"><img src="assets/confessional.jpg" alt="Concept image of a creator giving an interview to camera at a beach camp at dusk"></div>
-  <div class="shade"></div>
-  <div class="vf"><b></b><span><i></i>Concept still · Confessional, day three</span></div>
-  <div class="inner">
-    <div class="eyebrow r">Episode 3 · What it could do for 1win</div>
-    <h2 class="r d1">Something that lasts <span class="grad">longer than a campaign.</span></h2>
-    <div class="gets">
-      <div class="get r d1"><div class="i">01</div><div><b>People choose to watch it</b><span>An episode is something viewers pick and stay with, which is a different kind of attention from a post they scroll past.</span></div></div>
-      <div class="get r d2"><div class="i">02</div><div><b>It keeps working after it airs</b><span>Episodes stay up and keep being found, so each season adds to a library that grows over time.</span></div></div>
-      <div class="get r d3"><div class="i">03</div><div><b>A place for the 1win family</b><span>Your ambassadors, fighters and esports team could join as guests whenever it suits them.</span></div></div>
-      <div class="get r d4"><div class="i">04</div><div><b>A story of its own</b><span>A series gives press and partners something to talk about beyond a sponsorship announcement.</span></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 06 a name of its own (black) -->
-<section class="slide" id="name">
-  <div class="inner two">
+<!-- 04 the engine -->
+<section class="slide" id="engine">
+  <div class="inner eng">
     <div>
-      <div class="eyebrow r">Episode 4 · One thought on how it could be set up</div>
-      <h2 class="r d1">The series could have <span class="grad">a name of its own.</span></h2>
-      <p class="lead r d2">OFTV sits beside OnlyFans and Kick sits beside Stake, and in both cases the separate name seems to have helped the content travel further. A series presented by 1win under its own title might do the same. You know your markets and what is right for the brand far better than I do, so I would follow your lead on this.</p>
+      <div class="eyebrow r">Why it works</div>
+      <h2 class="r d1">The cast is<br><span class="grad">the marketing.</span></h2>
+      <p class="lead r d2">Every creator posts. Every post leads back to the show, wherever 1win chooses to stream it.</p>
     </div>
-    <div class="board r d3">
-      <div class="row"><div class="k">OnlyFans</div><em>→</em><div class="v">OFTV</div></div>
-      <div class="row"><div class="k">Stake</div><em>→</em><div class="v">Kick</div></div>
-      <div class="row open"><div class="k">1win</div><em>→</em><div class="v">Your series<span class="blink"></span></div></div>
+    <svg id="net" class="r d2" viewBox="0 0 600 600" role="img" aria-label="Creators' phones light up and send their audiences to one screen">
+      <defs>
+        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EBCB93"/><stop offset="1" stop-color="#2F7BFF"/></linearGradient>
+        <clipPath id="sc"><rect x="196" y="232" width="208" height="124" rx="10"/></clipPath>
+      </defs>
+      <g id="lines"></g>
+      <g id="dots"></g>
+      <image class="simg" href="assets/lux-confess.jpg" x="196" y="232" width="208" height="124" preserveAspectRatio="xMidYMid slice" clip-path="url(#sc)"/>
+      <rect class="scr" x="196" y="232" width="208" height="124" rx="10"/>
+      <text class="cap" x="300" y="222" text-anchor="middle">NOW STREAMING ON</text>
+      <text id="where" x="300" y="384" text-anchor="middle">Your own app</text>
+      <g id="phones"></g>
+    </svg>
+  </div>
+</section>
+
+<!-- 05 attention -->
+<section class="slide" id="watch">
+  <div class="inner">
+    <div class="eyebrow r">Attention</div>
+    <h2 class="r d1">Watched,<br><span class="grad">not scrolled past.</span></h2>
+    <div class="bars r d2">
+      <div class="brow ad"><div class="k">An ad</div><div class="t"><i></i></div><div class="v">3 sec</div></div>
+      <div class="brow ep"><div class="k">An episode</div><div class="t"><i></i></div><div class="v">20 min</div></div>
     </div>
   </div>
 </section>
 
-<!-- 07 what we would bring (photo) -->
-<section class="slide photo" id="us">
-  <div class="bg"><img src="assets/crew.jpg" alt="Concept image of a small film crew filming two creators being clipped into harnesses above a canyon"></div>
+<!-- 06 doors -->
+<section class="slide" id="doors">
+  <div class="inner">
+    <div class="eyebrow r">Where it takes 1win</div>
+    <h2 class="r d1">A show gets in<br><span class="grad">where ads can't.</span></h2>
+    <div class="doors">
+      <div class="door"><div class="frame3"><div class="glow"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></div><div class="leaf l"></div><div class="leaf r"></div></div><b>App stores</b><span>OFTV is on iOS and Android</span></div>
+      <div class="door"><div class="frame3"><div class="glow"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="12.5" rx="1.5"/><path d="M8 20.5h8M12 17v3.5"/></svg></div><div class="leaf l"></div><div class="leaf r"></div></div><b>TV screens</b><span>Apple TV, Roku, Samsung</span></div>
+      <div class="door"><div class="frame3"><div class="glow"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.2l6 3.8-6 3.8z"/></svg></div><div class="leaf l"></div><div class="leaf r"></div></div><b>Streamers</b><span>An OFTV show reached Netflix</span></div>
+      <div class="door"><div class="frame3"><div class="glow"><svg viewBox="0 0 24 24"><path d="M12 20.5s-8-4.8-8-10.6A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8 2.5c0 5.8-8 10.6-8 10.6z"/></svg></div><div class="leaf l"></div><div class="leaf r"></div></div><b>Social feeds</b><span>Shared by fans, not paid for</span></div>
+      <div class="door"><div class="frame3"><div class="glow"><svg viewBox="0 0 24 24"><path d="M7 4h10l4 5.5L12 21 3 9.5z"/><path d="M3 9.5h18M9 9.5L12 21l3-11.5M7 4l2 5.5M17 4l-2 5.5"/></svg></div><div class="leaf l"></div><div class="leaf r"></div></div><b>Luxury partners</b><span>Yachts, resorts and brands</span></div>
+      <div class="door"><div class="frame3"><div class="glow"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="15" height="16.5" rx="1.5"/><path d="M18 8h3v10.5a2 2 0 0 1-2 2M6.5 8.5h8M6.5 12h8M6.5 15.5h5"/></svg></div><div class="leaf l"></div><div class="leaf r"></div></div><b>Press</b><span>A story worth covering</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 proof -->
+<section class="slide" id="proof">
+  <div class="inner">
+    <div class="eyebrow r">It's been done</div>
+    <h2 class="r d1">Brands that became<br><span class="grad">entertainment.</span></h2>
+    <div class="board r d2">
+      <div class="row"><div class="k">OnlyFans<em>→</em>OFTV</div><div class="v">Its own show, licensed to Netflix</div></div>
+      <div class="row"><div class="k">Stake<em>→</em>Kick</div><div class="v">1.1 billion hours watched in one quarter</div></div>
+      <div class="row"><div class="k">Red Bull<em>→</em>Media House</div><div class="v">1,000+ distribution partners</div></div>
+      <div class="row open"><div class="k">1win<em>→</em>1win TV<span class="blink"></span></div><div class="v"></div></div>
+    </div>
+    <div class="src r d3" id="src"><button onclick="document.getElementById('src').classList.toggle('on')">Sources</button>
+      <div><a href="https://whats-on-netflix.com/news/netflix-licenses-its-first-show-from-onlyfans-in-the-uk" target="_blank" rel="noopener">What's on Netflix</a><a href="https://streamscharts.com/news/q2-2025-global-livestreaming-landscape" target="_blank" rel="noopener">Streams Charts</a><a href="https://www.redbullmediahouse.com/en/partnerships/media-partnerships/" target="_blank" rel="noopener">Red Bull Media House</a><a href="https://prnewswire.com/news-releases/onlyfans-announces-the-launch-of-oftv-a-new-streaming-platform-and-app-301356960.html" target="_blank" rel="noopener">OFTV launch</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 close -->
+<section class="slide" id="close">
+  <div class="bg"><img src="assets/lux-close.jpg" alt="Concept still: the cast walks down a jetty at sunset"></div>
   <div class="shade"></div>
-  <div class="vf"><b></b><span><i></i>Concept still · Behind the scenes</span></div>
   <div class="inner">
-    <div class="eyebrow r">Episode 5 · What we would bring</div>
-    <h2 class="r d1">We would run it <span class="grad">from start to finish.</span></h2>
-    <div class="pts">
-      <div class="r d1"><b>The creators.</b> I would bring the cast from my own network, and creators say yes to us because they trust us to look after them on location.</div>
-      <div class="r d2"><b>The production.</b> One crew and one look across every episode, from planning the trip through to the final edit.</div>
-      <div class="r d3"><b>The relationship.</b> We have been making content with your team every month since July, so we already know how you like to work.</div>
-    </div>
+    <h2 class="r d1">Is this something 1win<br><span class="grad">would like to explore?</span></h2>
+    <p class="sign r d2">Callie · <a href="https://www.instagram.com/callie.rounds/" target="_blank" rel="noopener">@callie.rounds</a></p>
   </div>
 </section>
-
-<!-- 08 pilot (black) -->
-<section class="slide" id="pilot">
-  <div class="inner">
-    <div class="eyebrow r">Episode 6 · If it is of interest</div>
-    <h2 class="r d1" style="max-width:none">We could start with <span class="grad">one small pilot.</span></h2>
-    <div class="track r d2">
-      <div class="fill"></div>
-      <div class="stop"><i></i><b>One trip</b><span>A single location, filmed over about a week.</span></div>
-      <div class="stop"><i></i><b>4 to 5 creators</b><span>A small cast from our network.</span></div>
-      <div class="stop"><i></i><b>3 episodes</b><span>With short clips for social media cut from each one.</span></div>
-    </div>
-    <p class="lead r d3" style="max-width:680px;margin-top:40px">We would agree together on what a good result looks like before anything is filmed, and only talk about a full season once the pilot has earned it.</p>
-    <div class="gl r d4" id="gl"><div class="lights"><i></i><i class="amber"></i><i class="green"></i></div><div class="t"><b>Season one, the pilot</b><span id="glt">It is waiting for your greenlight, whenever the time is right.</span></div><button class="btn play" id="glb" onclick="greenlight()" style="padding-left:20px">Greenlight</button></div>
-  </div>
-</section>
-
-<!-- 09 close (photo, light) -->
-<section class="slide photo" id="close">
-  <div class="bg"><img src="assets/ridge.jpg" alt="Concept image of a group of creators celebrating on a ridge above the clouds at sunrise"></div>
-  <div class="shade"></div>
-  <div class="inner">
-    <div class="eyebrow r">End credits · Over to you</div>
-    <h2 class="r d1">Is this something 1win would like to explore?</h2>
-    <p class="lead r d2">If it is, I would love to hear what matters most to your team, and I will come back with a few format ideas and a costed pilot. If it is not the right fit, that is completely fine, and thank you for taking the time to look.</p>
-    <p class="sign r d3">Callie · <a href="https://www.instagram.com/callie.rounds/" target="_blank" rel="noopener">@callie.rounds</a></p>
-    <p class="credits r d3">An idea by Callie Rounds, made for 1win.</p>
-    <details class="allsrc r d4">
-      <summary>Sources</summary>
-      <ol>
-        <li><a href="https://whats-on-netflix.com/news/netflix-licenses-its-first-show-from-onlyfans-in-the-uk" target="_blank" rel="noopener">What's on Netflix, House of Sims licensed from OnlyFans</a></li>
-        <li><a href="https://tubefilter.com/2021/08/16/onlyfans-launches-first-app-oftv-free-ad-free-no-nudity/" target="_blank" rel="noopener">Tubefilter, the launch of OFTV</a></li>
-        <li><a href="https://streamscharts.com/news/q2-2025-global-livestreaming-landscape" target="_blank" rel="noopener">Streams Charts, Kick hours watched in Q2 2025</a></li>
-        <li><a href="https://www.redbullmediahouse.com/en/partnerships/media-partnerships/" target="_blank" rel="noopener">Red Bull Media House, distribution partners</a></li>
-        <li>The 80M+ figure is the combined Instagram and Facebook views from our monthly 1win recaps.</li>
-      </ol>
-    </details>
-  </div>
-  <div class="note"><span></span><span>Images are concept stills made for this idea.</span></div>
-</section>
-
-<button id="ep" onclick="sheet.open()" aria-label="Open the episode list"><i><b></b></i><span id="epl">Trailer</span></button>
-<div id="sheet" onclick="if(event.target===this)sheet.close()"><div class="list" id="eplist"><div>Episodes</div></div></div>
-
-<div id="tr" role="dialog" aria-label="Trailer">
-  <div class="shot"><img src="assets/arrival.jpg" alt=""></div>
-  <div class="shot"><img src="assets/rafts.jpg" alt=""></div>
-  <div class="shot"><img src="assets/confessional.jpg" alt=""></div>
-  <div class="shot"><img src="assets/crew.jpg" alt=""></div>
-  <div class="shot"><img src="assets/ridge.jpg" alt=""></div>
-  <div class="veil"></div><div class="lb1"></div><div class="lb2"></div>
-  <div class="segs"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
-  <div class="cap" id="trcap"></div>
-  <button class="x" onclick="trailer.close()">Close</button>
-  <div class="end"><h3>An original<br><span class="grad">series.</span></h3><p>An idea for 1win. The stills are concept images.</p><div class="btns" style="justify-content:center"><button class="btn play" style="padding-left:22px" onclick="trailer.close();go('spark')">Read the idea</button><button class="btn ghost" onclick="trailer.open()">Watch again</button></div></div>
-</div>
 
 <script>
-  /* reveal on scroll + count up */
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(e.target)}}),{threshold:.2});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.28});
   document.querySelectorAll('.slide').forEach(s=>io.observe(s));
-  function count(el){
-    if(el.dataset.done)return;el.dataset.done=1;
-    const to=parseFloat(el.dataset.count),t0=performance.now(),dur=1800;
-    (function step(t){const p=Math.max(0,Math.min(1,(t-t0)/dur)),e=1-Math.pow(1-p,4);el.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(step)})(t0);
-    setTimeout(()=>{el.textContent=to},dur+300);
-  }
 
+  const bar=document.getElementById('progress');
+  function onScroll(){const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-  /* jump to a slide */
-  function go(id){const el=document.getElementById(id);if(!el)return;const y=el.getBoundingClientRect().top+scrollY;window.scrollTo({top:y,behavior:'smooth'})}
+  /* doors open one by one */
+  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){[...document.querySelectorAll('.door')].forEach((d,i)=>setTimeout(()=>d.classList.add('open'),350+i*420));o.disconnect()}}),{threshold:.35}).observe(document.querySelector('.doors'));
 
-  /* episode pill and list */
-  const EPS=[['cover','Trailer','An original series'],['spark','Previously','Where the idea came from'],['idea','Episode 1','The idea'],['others','Episode 2','Why it caught my attention'],['gains','Episode 3','What it could do for 1win'],['name','Episode 4','A name of its own'],['us','Episode 5','What we would bring'],['pilot','Episode 6','A small pilot'],['close','Credits','Over to you']];
-  const sheet={el:document.getElementById('sheet'),open(){this.el.classList.add('on')},close(){this.el.classList.remove('on')}};
-  const epl=document.getElementById('epl'),eplist=document.getElementById('eplist');
-  EPS.forEach(([id,k,t])=>{const b=document.createElement('button');b.dataset.id=id;b.innerHTML='<small>'+k+'</small><span>'+t+'</span>';b.onclick=()=>{sheet.close();go(id)};eplist.appendChild(b)});
-  function curEp(){let cur=EPS[0];for(const e of EPS){const r=document.getElementById(e[0]).getBoundingClientRect();if(r.top<=innerHeight*.5)cur=e}
-    epl.textContent=cur[1]+' · '+cur[2];eplist.querySelectorAll('button').forEach(b=>b.classList.toggle('cur',b.dataset.id===cur[0]))}
-  addEventListener('scroll',curEp,{passive:true});curEp();
-
-  /* trailer: the five stills with one line each, about twenty seconds */
-  const trailer=(function(){
-    const el=document.getElementById('tr'),shots=[...el.querySelectorAll('.shot')],segs=[...el.querySelectorAll('.segs b')],cap=document.getElementById('trcap');
-    const LINES=['A group of creators arrives somewhere remarkable.','They take on challenges together.','We get to know them along the way.','One crew films all of it, from the first day to the last.','And it is brought to life by 1win.'];
-    const DUR=3800;let i=0,t0=0,raf=0,on=false;
-    function show(n){i=n;t0=performance.now();shots.forEach((s,k)=>s.classList.toggle('on',k===n));segs.forEach((b,k)=>{b.style.width=k<n?'100%':'0'});cap.classList.remove('on');setTimeout(()=>{if(!on)return;cap.textContent=LINES[n];cap.classList.add('on')},350)}
-    function tick(t){if(!on)return;const p=(t-t0)/DUR;if(segs[i])segs[i].style.width=Math.min(100,p*100)+'%';if(p>=1){if(i<shots.length-1)show(i+1);else{el.classList.add('done');on=false;return}}raf=requestAnimationFrame(tick)}
-    function next(){if(!on)return;if(i<shots.length-1)show(i+1);else{el.classList.add('done');on=false}}
-    el.addEventListener('click',e=>{if(e.target.closest('button'))return;next()});
-    return{open(){el.classList.remove('done');el.classList.add('on');document.documentElement.style.overflow='hidden';on=true;show(0);cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)},
-           close(){on=false;cancelAnimationFrame(raf);el.classList.remove('on','done');shots.forEach(s=>s.classList.remove('on'));document.documentElement.style.overflow=''}};
+  /* engine: phones light up and send traffic to one screen */
+  (function(){
+    const NS='http://www.w3.org/2000/svg',net=document.getElementById('net');
+    const gp=document.getElementById('phones'),gl=document.getElementById('lines'),gd=document.getElementById('dots');
+    const N=8,cx=300,cy=294,R=238,items=[];
+    for(let i=0;i<N;i++){
+      const a=(-90+22.5+i*360/N)*Math.PI/180,x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R*1.04;
+      const g=document.createElementNS(NS,'g');g.setAttribute('class','ph');g.setAttribute('transform','translate('+(x-18)+','+(y-32)+')');
+      g.innerHTML='<rect width="36" height="64" rx="8"/><circle cx="18" cy="22" r="7"/><path d="M18 47.5s-6.2-3.7-6.2-8a3.3 3.3 0 0 1 6.2-1.7 3.3 3.3 0 0 1 6.2 1.7c0 4.3-6.2 8-6.2 8z"/>';
+      gp.appendChild(g);
+      const tx=cx+Math.cos(a)*112,ty=cy+Math.sin(a)*70;
+      const mx=(x+tx)/2-Math.sin(a)*46,my=(y+ty)/2+Math.cos(a)*46;
+      const p=document.createElementNS(NS,'path');p.setAttribute('class','ln');p.setAttribute('d','M'+x+' '+y+' Q'+mx+' '+my+' '+tx+' '+ty);gl.appendChild(p);
+      const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.style.transition='stroke-dashoffset 1.1s ease-out';
+      const ds=[0,1].map(k=>{const c=document.createElementNS(NS,'circle');c.setAttribute('class','dot');c.setAttribute('r',k?2.2:3);gd.appendChild(c);return {c,o:k*.5+Math.random()*.2}});
+      items.push({g,p,L,ds,on:false});
+    }
+    let started=false,t0=0;
+    function start(){
+      if(started)return;started=true;
+      const order=[0,3,6,1,4,7,2,5];
+      order.forEach((n,k)=>setTimeout(()=>{const it=items[n];it.g.classList.add('on');it.p.style.strokeDashoffset=0;setTimeout(()=>{it.on=true},900);if(k===2)net.classList.add('lit')},500+k*380));
+      t0=performance.now();requestAnimationFrame(run);
+      const names=['Your own app','YouTube','TV screens','Anywhere you choose'],w=document.getElementById('where');let n=0;
+      setInterval(()=>{w.style.opacity=0;setTimeout(()=>{n=(n+1)%names.length;w.textContent=names[n];w.style.opacity=1},360)},2300);
+    }
+    function run(t){
+      for(const it of items){if(!it.on)continue;
+        for(const d of it.ds){const f=((t-t0)/2600+d.o)%1,pt=it.p.getPointAtLength(it.L*f);
+          d.c.setAttribute('cx',pt.x);d.c.setAttribute('cy',pt.y);d.c.style.opacity=Math.sin(f*Math.PI)}}
+      requestAnimationFrame(run);
+    }
+    new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){start();o.disconnect()}}),{threshold:.4}).observe(net);
   })();
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){trailer.close();sheet.close()}});
 
-  /* greenlight */
-  function greenlight(){document.getElementById('gl').classList.add('go');document.getElementById('glt').textContent='Thank you, that is wonderful to hear. Send me a message and we will start from what matters most to your team.';const b=document.getElementById('glb');b.textContent='Greenlit';b.disabled=true;b.style.opacity=.6}
-
-  /* progress line, running timecode and gentle parallax */
-  const bar=document.getElementById('progress'),tc=document.getElementById('tc');
-  const desk=matchMedia('(min-width:821px)');
-  const bgs=[...document.querySelectorAll('.photo .bg img')];
-  const RUN=22*60; /* the length of one episode, in seconds */
-  const two=n=>String(n).padStart(2,'0');
-  function onScroll(){
-    const h=document.documentElement,p=Math.max(0,Math.min(1,h.scrollTop/((h.scrollHeight-h.clientHeight)||1)));
-    bar.style.width=(p*100)+'%';
-    const s=Math.round(p*RUN);tc.textContent='00:'+two(Math.floor(s/60))+':'+two(s%60);
-    if(desk.matches)bgs.forEach(img=>{const r=img.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;img.style.transform='scale(1.1) translateY('+(r.top*-0.05)+'px)'});
-    else bgs.forEach(img=>{img.style.transform=''});
-  }
-  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+  /* party lights */
+  (function(){
+    const box=document.querySelector('.lights');let s=7;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};
+    for(let i=0;i<46;i++){const e=document.createElement('i'),z=10+rnd()*46;
+      e.style.cssText='left:'+(rnd()*100)+'%;top:'+(18+rnd()*62)+'%;width:'+z+'px;height:'+z+'px;margin:-'+(z/2)+'px';box.appendChild(e)}
+  })();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone=matchMedia('(max-width: 640px)').matches;
+const live=!reduced&&typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined';
+if(!live)document.documentElement.classList.add('static');
+
+document.querySelectorAll('.split').forEach(el=>{
+  const g=el.classList.contains('grad')?' grad':'';
+  el.innerHTML=[...el.textContent].map(c=>'<span class="ch'+g+'">'+c+'</span>').join('');
+  el.classList.remove('grad');el.classList.add('wx');
+});
+document.querySelectorAll('.wsplit').forEach(el=>{
+  const g=el.classList.contains('grad')?' grad':'';
+  el.innerHTML=el.textContent.split(' ').map(w=>'<span class="wd'+g+'">'+w+'</span>').join('');
+  el.classList.remove('grad');
+});
+
+/* rotor wash: gold wind that blows outward from the helicopter, fades before the idea */
 (function(){
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduced||typeof gsap==='undefined'||typeof ScrollTrigger==='undefined')return;
-  document.querySelectorAll('.split').forEach(el=>{
-    const g=el.classList.contains('grad')?' grad':'';
-    el.classList.remove('grad');
-    el.innerHTML=el.textContent.split(' ').map(w=>'<span class="wx">'+[...w].map(c=>'<span class="ch'+g+'">'+c+'</span>').join('')+'</span>').join(' ');
+  if(reduced)return;
+  const cv=document.getElementById('wind'),cx=cv.getContext('2d');
+  let W,H,DPR;const N=phone?200:520,P=[];
+  function size(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(DPR,0,0,DPR,0,0)}
+  size();addEventListener('resize',size);
+  function spawn(p,back){p.x=(Math.random()*2-1)*W;p.y=(Math.random()*2-1)*H;p.z=back?1100+Math.random()*700:200+Math.random()*1600;p.tw=.4+Math.random()*.6}
+  for(let i=0;i<N;i++){const p={};spawn(p,false);P.push(p)}
+  let vel=0,lastY=scrollY;
+  addEventListener('scroll',()=>{vel+=Math.abs(scrollY-lastY);lastY=scrollY},{passive:true});
+  const FOV=420,world=document.getElementById('world');
+  (function frame(){
+    vel*=.92;
+    const sp=2.6+Math.min(vel*.09,34);
+    const nt=world.getBoundingClientRect().top;
+    const op=Math.max(0,Math.min(1,(nt-innerHeight*.2)/(innerHeight*.5)));
+    cv.style.opacity=op;
+    if(op>0){
+      cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+      for(const p of P){
+        const z0=p.z;p.z-=sp;
+        if(p.z<40){spawn(p,true);continue}
+        const s0=FOV/(z0+sp*7+16),s1=FOV/p.z;
+        const x0=p.x*s0+W/2,y0=p.y*s0+H/2,x1=p.x*s1+W/2,y1=p.y*s1+H/2;
+        if(x1<-50||x1>W+50||y1<-50||y1>H+50)continue;
+        const a=Math.min(1,(1800-p.z)/1200)*p.tw*(.4+Math.min(vel*.004,0.5));
+        cx.strokeStyle='rgba(235,203,147,'+a+')';cx.lineWidth=Math.min(s1*1.1,2.2);
+        cx.beginPath();cx.moveTo(x0,y0);cx.lineTo(x1,y1);cx.stroke();
+      }
+      cx.globalCompositeOperation='source-over';
+    }
+    requestAnimationFrame(frame);
+  })();
+})();
+
+if(live){
+gsap.registerPlugin(ScrollTrigger);
+/* cover: the image pushes in and the title is blown away by the rotor wash */
+gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=130%',scrub:1,pin:true,anticipatePin:1}})
+  .to('#hero .bg img',{scale:1.55,yPercent:-5,ease:'none'},0)
+  .to('#hero .tag',{opacity:0,y:-40,duration:.25},0)
+  .to('#hero h1 .ch',{x:i=>(i%2?1:-1)*(260+i*90),y:i=>-60-i*24,z:500,rotateZ:i=>(i%2?1:-1)*24,opacity:0,stagger:.03,ease:'power2.in'},.1)
+  .to('#hero .frame',{opacity:0,scale:1.12,duration:.3},.72)
+  .to('#hero .scrollcue',{opacity:0,duration:.1},0);
+gsap.from('#hero h1 .ch',{z:-700,opacity:0,rotateX:35,stagger:.06,duration:1.3,ease:'power3.out',delay:.2});
+gsap.from('#hero .tag',{opacity:0,y:30,duration:1,delay:.1});
+
+/* tagline: words assemble, hold, drift out */
+gsap.timeline({scrollTrigger:{trigger:'#tagline',start:'top top',end:'+=150%',scrub:1,pin:true,anticipatePin:1}})
+  .from('#tagline .wd',{z:-1400,opacity:0,rotateX:65,y:120,stagger:.07,ease:'power2.out',duration:1},0)
+  .to('#tagline .wd',{z:0,duration:.6},1)
+  .to('#tagline .wd',{z:600,opacity:0,y:-80,stagger:{each:.04,from:'end'},ease:'power2.in',duration:.7},1.6);
+
+/* the idea: five scenes open through an iris; the party switches its lights on */
+(function(){
+  const sc=gsap.utils.toArray('#world .scene'),G=1.4;
+  const tl=gsap.timeline({scrollTrigger:{trigger:'#world',start:'top top',end:'+='+(phone?430:520)+'%',scrub:1,pin:true,anticipatePin:1}});
+  sc.forEach((s,i)=>{
+    const P=i*G,img=s.querySelector('img'),w=s.querySelector('.word');
+    tl.fromTo(img,{scale:1.2},{scale:1.03,ease:'none',duration:G+1},Math.max(0,P-.4));
+    if(i>0){
+      tl.fromTo(s,{clipPath:'circle(0% at 50% 55%)'},{clipPath:'circle(125% at 50% 55%)',ease:'power1.inOut',duration:.85},P-.45);
+      tl.from(w,{opacity:0,y:70,duration:.3},P);
+    }
+    if(i<sc.length-1)tl.to(w,{opacity:0,y:-50,duration:.25},P+G-.5);
   });
-  gsap.registerPlugin(ScrollTrigger);
-  /* cover: letters arrive from deep space, then the picture flies past as you scroll */
-  gsap.from('#cover h1 .ch',{z:-700,opacity:0,rotateX:35,stagger:{each:.03,from:'start'},duration:1.3,ease:'power3.out',delay:.2});
-  gsap.from('#cover .fx',{opacity:0,y:30,duration:1,delay:.3,stagger:.25});
-  gsap.timeline({scrollTrigger:{trigger:'#cover',start:'top top',end:matchMedia('(max-width:820px)').matches?'+=70%':'+=100%',scrub:1,pin:true,anticipatePin:1}})
-    .to('#cover .bg img',{scale:1.5,yPercent:-4,ease:'none'},0)
-    .to('#cover .fx',{opacity:0,y:-40,duration:.25},0)
-    .to('#cover .scrollcue',{opacity:0,duration:.1},0)
-    .to('#cover h1 .ch',{z:900,opacity:0,rotateX:-50,stagger:{each:.016,from:'random'},ease:'power2.in'},.12)
-    .to('#cover .frame',{opacity:0,scale:1.12,duration:.22},.8);
+  const PP=2*G;
+  tl.to('#party .dark',{opacity:0,duration:.6,ease:'power1.in'},PP+.3);
+  tl.to('#party .lights i',{opacity:.95,duration:.12,stagger:{each:.012,from:'random'}},PP+.15);
+  tl.to('#party .lights',{opacity:.35,duration:.4},PP+.85);
+  tl.to({}, {duration:.5});
+})();
+}
+
+/* gold thread from the engine to the close */
+(function(){
+  const svg=document.getElementById('path'),pp=document.getElementById('pp'),dot=document.getElementById('pilot');
+  const first=document.getElementById('engine');let L=0,start=0;
+  const top=el=>el.getBoundingClientRect().top+scrollY;
+  function build(){
+    const H=document.documentElement.scrollHeight,W=innerWidth;
+    svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.style.height=H+'px';
+    const all=[...document.querySelectorAll('.slide')],slides=all.slice(all.indexOf(first));
+    start=top(first);
+    let px=W*(W<=640?.015:.04),d='M '+px+' '+start;
+    slides.forEach((s,i)=>{
+      const t=top(s),h=s.offsetHeight;const e=W<=640?.015:.04;let y=t+h*.55,x=(i%2?W*(1-e):W*e);
+      if(s.id==='close'){x=W<=640?W*.78:W*.62;y=t+h*.42}
+      const cx=(px+x)/2;
+      d+=' C '+cx+' '+(y-h*.55)+', '+x+' '+(y-h*.3)+', '+x+' '+y;px=x;
+    });
+    pp.setAttribute('d',d);L=pp.getTotalLength();pp.style.strokeDasharray=L;
+  }
+  build();addEventListener('resize',build);setTimeout(build,1500);addEventListener('load',build);
+  if(typeof ScrollTrigger!=='undefined')ScrollTrigger.addEventListener('refresh',build);
+  (function go(){
+    const h=document.documentElement,vh=h.clientHeight;
+    const p=(h.scrollTop-(start-vh))/((h.scrollHeight-vh)-(start-vh));
+    const drawn=L*Math.max(0,Math.min(1,p*1.06));
+    pp.style.strokeDashoffset=L-drawn;
+    if(drawn>2){const pt=pp.getPointAtLength(drawn);dot.style.left=pt.x+'px';dot.style.top=pt.y+'px';dot.style.opacity=1}else dot.style.opacity=0;
+    requestAnimationFrame(go);
+  })();
 })();
 </script>
 </body>
