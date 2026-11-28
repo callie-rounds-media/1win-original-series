@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>1win TV · A concept from Callie Rounds</title>
+<title>An Original Series · A concept for 1win from Callie Rounds</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,7 +39,7 @@
   #cover.in .barT,#cover.in .barB{transform:scaleY(0)}
   #cover .top{position:absolute;top:30px;left:0;right:0;text-align:center;z-index:2}
   #cover .ttl{position:absolute;left:0;right:0;bottom:7vh;text-align:center;z-index:2;padding:0 16px}
-  h1{font-size:clamp(84px,17vw,280px);line-height:.9}
+  h1{font-size:clamp(64px,13vw,220px);line-height:.95}
   #cover .m>span{transition-delay:1.15s}
   #cover .f{transition-delay:1.9s}
   #cover .by{margin-top:20px;font-size:13px;color:var(--mute);letter-spacing:.04em}
@@ -177,7 +177,10 @@
   @media (max-width:640px){
     :root{--cw:80vw}
     .sec{padding:92px 20px}
-    #cover .ttl{bottom:9vh}
+    #cover img{inset:auto;left:0;top:28svh;width:100%;height:62vw}
+    #cover .veil{background:linear-gradient(180deg,rgba(11,9,7,0) 0%,rgba(11,9,7,0) 28svh,rgba(11,9,7,0) calc(28svh + 40vw),rgba(11,9,7,1) calc(28svh + 62vw))}
+    #cover .ttl{bottom:auto;top:calc(28svh + 62vw + 18px)}
+    #cover .top{top:18svh}
     .ihead{padding:70px 20px 0}
     .card{height:58vh;height:58svh}
     .card .cap{flex-direction:column;gap:6px;bottom:6%}
@@ -206,14 +209,14 @@
     <div class="barT"></div><div class="barB"></div>
     <div class="top kicker f">A concept for 1win</div>
     <div class="ttl">
-      <h1><span class="m"><span>1win <em>TV</em></span></span></h1>
+      <h1><span class="m"><span>An <em>Original</em></span></span></h1>
       <p class="by f">Callie Rounds</p>
     </div>
   </header>
 
   <!-- 02 the question -->
   <section class="sec" id="ask">
-    <h2><span class="m"><span>What if 1win had</span></span><span class="m b"><span><em>a show of its own?</em></span></span></h2>
+    <h2><span class="m"><span>People skip ads,</span></span><span class="m b"><span><em>but they binge shows.</em></span></span></h2>
   </section>
 </div>
 
@@ -224,11 +227,11 @@
     <div class="count"><b id="cn">01</b> / 05</div>
   </div>
   <div class="reel" id="reel">
-    <div class="card on"><img src="assets/lux-island.jpg" alt="Concept still: a private island with a villa and a yacht offshore"><div class="sh"></div><div class="cap"><i>01</i><b><span>Private islands</span></b></div></div>
+    <div class="card on"><img src="assets/lux-island.jpg" alt="Concept still: a private island with a villa and a yacht offshore"><div class="sh"></div><div class="cap"><i>01</i><b><span>A private island</span></b></div></div>
     <div class="card"><img src="assets/lux-yacht.jpg" alt="Concept still: the cast on a superyacht at golden hour"><div class="sh"></div><div class="cap"><i>02</i><b><span>Superyachts</span></b></div></div>
     <div class="card" id="party"><img src="assets/lux-party.jpg" alt="Concept still: a secret night party at a cliffside villa"><div class="dark"></div><div class="bulbs"></div><div class="sh"></div><div class="cap"><i>03</i><b><span>Secret parties</span></b></div></div>
     <div class="card"><img src="assets/lux-game.jpg" alt="Concept still: two cast members race jet skis through a gold finish gate"><div class="sh"></div><div class="cap"><i>04</i><b><span>Games</span></b></div></div>
-    <div class="card"><img src="assets/lux-jump.jpg" alt="Concept still: a cast member leaps from a helicopter into turquoise water"><div class="sh"></div><div class="cap"><i>05</i><b><span>Extreme moments</span></b></div></div>
+    <div class="card"><img src="assets/lux-jump.jpg" alt="Concept still: a cast member leaps from a helicopter into turquoise water"><div class="sh"></div><div class="cap"><i>05</i><b><span>Extreme competitions</span></b></div></div>
   </div>
 </section>
 
@@ -253,16 +256,6 @@
   </div>
 </section>
 
-<!-- 05 attention -->
-<section class="sec" id="watch">
-  <div class="kicker f" style="margin-bottom:26px">Attention</div>
-  <h2><span class="m"><span>Watched,</span></span><span class="m b"><span><em>not scrolled past.</em></span></span></h2>
-  <div class="players f">
-    <div class="player ad"><div class="k">An ad <s>Skipped</s></div><div class="btn"></div><div class="tr"><i></i></div><div class="t" id="tAd">0:00</div></div>
-    <div class="player ep"><div class="k">An episode</div><div class="btn"></div><div class="tr"><i></i></div><div class="t" id="tEp">0:00</div></div>
-  </div>
-</section>
-
 <!-- 06 the guest list -->
 <section class="sec" id="list">
   <div class="cols2">
@@ -281,6 +274,16 @@
   </div>
 </section>
 
+<!-- 05 attention -->
+<section class="sec" id="watch">
+  <div class="kicker f" style="margin-bottom:26px">Attention</div>
+  <h2><span class="m"><span>Watched,</span></span><span class="m b"><span><em>not scrolled past.</em></span></span></h2>
+  <div class="players f">
+    <div class="player ad"><div class="k">An ad <s>Skipped</s></div><div class="btn"></div><div class="tr"><i></i></div><div class="t" id="tAd">0:00</div></div>
+    <div class="player ep"><div class="k">An episode</div><div class="btn"></div><div class="tr"><i></i></div><div class="t" id="tEp">0:00</div></div>
+  </div>
+</section>
+
 <!-- 07 proof -->
 <section class="sec" id="proof">
   <div class="kicker f" style="margin-bottom:26px">It's been done</div>
@@ -288,11 +291,11 @@
   <div class="four">
     <div><small>OnlyFans</small><u></u><b>OFTV</b><span>Its own show, licensed to Netflix</span></div>
     <div><small>Stake</small><u></u><b>Kick</b><span>1.1 billion hours watched in one quarter</span></div>
-    <div><small>Red Bull</small><u></u><b>Media House</b><span>1,000+ distribution partners</span></div>
-    <div class="next"><small>1win</small><u></u><b>1win TV</b><span></span></div>
+    <div><small>PokerStars</small><u></u><b>The Big Game</b><span>A celebrity show on YouTube, now in season 3</span></div>
+    <div class="next"><small>1win</small><u></u><b>Your show</b><span>Name to be created together</span></div>
   </div>
   <div class="src f" id="src"><button onclick="document.getElementById('src').classList.toggle('on')">Sources</button>
-    <p><a href="https://whats-on-netflix.com/news/netflix-licenses-its-first-show-from-onlyfans-in-the-uk" target="_blank" rel="noopener">What's on Netflix</a><a href="https://streamscharts.com/news/q2-2025-global-livestreaming-landscape" target="_blank" rel="noopener">Streams Charts</a><a href="https://www.redbullmediahouse.com/en/partnerships/media-partnerships/" target="_blank" rel="noopener">Red Bull Media House</a><a href="https://prnewswire.com/news-releases/onlyfans-announces-the-launch-of-oftv-a-new-streaming-platform-and-app-301356960.html" target="_blank" rel="noopener">OFTV launch</a></p>
+    <p><a href="https://whats-on-netflix.com/news/netflix-licenses-its-first-show-from-onlyfans-in-the-uk" target="_blank" rel="noopener">What's on Netflix</a><a href="https://streamscharts.com/news/q2-2025-global-livestreaming-landscape" target="_blank" rel="noopener">Streams Charts</a><a href="https://www.pokernews.com/news/2026/05/pokerstars-big-game-on-tour-season-3-51258.htm" target="_blank" rel="noopener">PokerNews</a><a href="https://prnewswire.com/news-releases/onlyfans-announces-the-launch-of-oftv-a-new-streaming-platform-and-app-301356960.html" target="_blank" rel="noopener">OFTV launch</a></p>
   </div>
 </section>
 
